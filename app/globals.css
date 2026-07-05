@@ -1,26 +1,279 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --v-black:      #0c0b09;
+  --v-white:      #faf8f5;
+  --v-cream:      #f2ede4;
+  --v-cream-dark: #e8e0d4;
+  --v-gold:       #c9a84c;
+  --v-gold-light: #e8c97a;
+  --v-muted:      #7a7269;
+  --v-border:     #e5e0d8;
+  --v-green:      #16a34a;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--v-white);
+  color: var(--v-black);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Accessibility ──────────────────────────────── */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  background: var(--v-black);
+  color: var(--v-white);
+  padding: 0.5rem 1rem;
+  font-family: "Inter", sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  z-index: 9999;
+  transition: top 0.2s;
+}
+.skip-link:focus { top: 1rem; }
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--v-gold);
+  outline-offset: 3px;
+}
+
+/* ── Buttons ────────────────────────────────────── */
+.btn-dark {
+  display: inline-block;
+  background: var(--v-black);
+  color: var(--v-white);
+  padding: 0.85rem 2.25rem;
+  font-family: "Inter", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--v-black);
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.15s;
+}
+.btn-dark:hover,
+.btn-dark:focus-visible {
+  background: var(--v-gold);
+  border-color: var(--v-gold);
+  color: var(--v-black);
+  transform: translateY(-1px);
+  outline: none;
+}
+.btn-dark:active { transform: translateY(0); }
+
+.btn-light {
+  display: inline-block;
+  background: transparent;
+  color: var(--v-white);
+  padding: 0.85rem 2.25rem;
+  font-family: "Inter", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid rgba(250, 248, 245, 0.5);
+  cursor: pointer;
+  transition: background 0.25s, border-color 0.25s, transform 0.15s;
+}
+.btn-light:hover,
+.btn-light:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--v-white);
+  transform: translateY(-1px);
+  outline: none;
+}
+.btn-light:active { transform: translateY(0); }
+
+.btn-outline-dark {
+  display: inline-block;
+  background: transparent;
+  color: var(--v-black);
+  padding: 0.85rem 2.25rem;
+  font-family: "Inter", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--v-black);
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, transform 0.15s;
+}
+.btn-outline-dark:hover,
+.btn-outline-dark:focus-visible {
+  background: var(--v-black);
+  color: var(--v-white);
+  transform: translateY(-1px);
+  outline: none;
+}
+.btn-outline-dark:active { transform: translateY(0); }
+
+/* ── Gold accent ────────────────────────────────── */
+.gold-bar {
+  display: block;
+  width: 36px;
+  height: 1px;
+  background: var(--v-gold);
+}
+
+.gold-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--v-gold);
+  flex-shrink: 0;
+}
+
+/* ── Eyebrow label ──────────────────────────────── */
+.eyebrow {
+  font-family: "Inter", sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--v-gold);
+  display: block;
+  margin-bottom: 0.65rem;
+}
+
+/* ── Section heading ────────────────────────────── */
+.section-heading {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--v-black);
+}
+
+/* ── Scroll reveal animation ────────────────────── */
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.reveal {
+  opacity: 0;
+}
+.reveal.visible {
+  animation: revealUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.reveal-delay-1.visible { animation-delay: 0.1s; }
+.reveal-delay-2.visible { animation-delay: 0.2s; }
+.reveal-delay-3.visible { animation-delay: 0.3s; }
+.reveal-delay-4.visible { animation-delay: 0.4s; }
+
+/* ── Product card ───────────────────────────────── */
+.product-card {
+  background: #fff;
+  border: 1px solid var(--v-border);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease;
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.1);
+  border-color: var(--v-cream-dark);
+}
+
+/* ── Back to top button ─────────────────────────── */
+.back-to-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 44px;
+  height: 44px;
+  background: var(--v-black);
+  color: var(--v-white);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  z-index: 90;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.3s ease, transform 0.3s ease, background 0.2s ease;
+  pointer-events: none;
+}
+.back-to-top.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.back-to-top:hover {
+  background: var(--v-gold);
+  color: var(--v-black);
+}
+
+/* ── Marquee ticker ─────────────────────────────── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+.marquee-track:hover { animation-play-state: paused; }
+
+/* ── Page transition ────────────────────────────── */
+@keyframes pageFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page-enter {
+  animation: pageFade 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ── Image zoom on hover (for gallery) ─────────── */
+.img-zoom {
+  overflow: hidden;
+}
+.img-zoom img,
+.img-zoom > div > img {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.img-zoom:hover img,
+.img-zoom:hover > div > img {
+  transform: scale(1.05);
+}
+
+/* ── Horizontal rule ─────────────────────────────── */
+.v-divider {
+  border: none;
+  border-top: 1px solid var(--v-border);
+  margin: 0;
+}
+
+/* ── Input base ─────────────────────────────────── */
+input, textarea, select {
+  font-family: "Inter", sans-serif;
+  outline: none;
+}
+input:focus, textarea:focus {
+  box-shadow: 0 0 0 1.5px var(--v-black);
 }
