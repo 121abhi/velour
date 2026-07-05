@@ -132,7 +132,7 @@ export default async function ProductPage({
                 textTransform: "uppercase",
                 padding: "0.25rem 0.75rem",
                 marginBottom: "1rem",
-                display: "block",
+                // display: "block",
                 width: "fit-content",
               }}>
                 {product.badge}

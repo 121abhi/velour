@@ -545,7 +545,7 @@ function ProductGrid({ products }: { products: Product[] }) {
           fontSize: "0.8rem", color: "#7a7269",
           maxWidth: "280px", lineHeight: 1.7,
         }}>
-          Try adjusting your filters or search term to find what you're looking for.
+          Try adjusting your filters or search term to find what you looking for.
         </p>
       </div>
     );
