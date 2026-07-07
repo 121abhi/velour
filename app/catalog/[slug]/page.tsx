@@ -85,7 +85,7 @@ export default async function ProductPage({
         {/* ── BREADCRUMB ── */}
         <nav
           aria-label="Breadcrumb"
-          style={{ maxWidth: "1200px", margin: "0 auto", padding: "1.25rem 1.5rem 0" }}
+          style={{ maxWidth: "1200px", margin: "0 auto", padding: "1rem 1.25rem 0" }}
         >
           <ol style={{
             listStyle: "none",
@@ -106,13 +106,13 @@ export default async function ProductPage({
 
         {/* ── PRODUCT HERO: IMAGE + BUY BOX ── */}
         <div style={{
-          maxWidth: "1200px",
+          maxWidth: "800px",
           margin: "0 auto",
-          padding: "2.5rem 1.5rem 3rem",
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-          gap: "4rem",
-          alignItems: "start",
+          padding: "0 1.25rem clamp(3rem, 6vw, 5rem)",
+          // display: "grid",
+          // gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+          // gap: "4rem",
+          // alignItems: "start",
         }}>
           {/* LEFT — Gallery */}
           <ProductGallery images={product.images} name={product.name} />

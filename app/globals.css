@@ -277,3 +277,36 @@ input, textarea, select {
 input:focus, textarea:focus {
   box-shadow: 0 0 0 1.5px var(--v-black);
 }
+
+/* ── Mobile utilities ────────────────────────────── */
+
+/* Hide/show helpers */
+.mobile-only { display: block; }
+.desktop-only { display: none; }
+
+@media (min-width: 768px) {
+  .mobile-only { display: none; }
+  .desktop-only { display: block; }
+}
+
+/* Prevent horizontal overflow globally */
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+/* Touch targets — minimum 44px for all interactive elements */
+button, a, select, input[type="submit"] {
+  min-height: 44px;
+}
+
+/* Stack flex rows on mobile */
+@media (max-width: 767px) {
+  .flex-row-mobile-stack {
+    flex-direction: column !important;
+  }
+  .center-mobile {
+    text-align: center !important;
+    align-items: center !important;
+  }
+}

@@ -13,14 +13,16 @@ export default function ProductGallery({ images, name }: Props) {
   const [active, setActive] = useState(0);
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
 
       {/* Main image */}
       <div style={{
         position: "relative",
+        /* Square on desktop, slightly shorter on mobile */
         aspectRatio: "1/1",
         overflow: "hidden",
         background: "#f2ede4",
+        borderRadius: "2px",
       }}>
         <Image
           key={active}
@@ -28,16 +30,16 @@ export default function ProductGallery({ images, name }: Props) {
           alt={`${name} — image ${active + 1}`}
           fill
           priority={active === 0}
-          style={{ objectFit: "cover", transition: "opacity 0.3s ease" }}
+          style={{ objectFit: "cover" }}
           sizes="(max-width: 768px) 100vw, 50vw"
         />
       </div>
 
-      {/* Thumbnails — only show if more than 1 image */}
+      {/* Thumbnails */}
       {images.length > 1 && (
         <div style={{
           display: "flex",
-          gap: "0.6rem",
+          gap: "0.5rem",
           flexWrap: "wrap",
         }}>
           {images.map((src, i) => (
@@ -47,8 +49,9 @@ export default function ProductGallery({ images, name }: Props) {
               aria-label={`View image ${i + 1} of ${images.length}`}
               aria-pressed={active === i}
               style={{
-                width: "70px",
-                height: "70px",
+                /* 80px on desktop, fluid on mobile — min 60px for touch */
+                width: "clamp(60px, 18vw, 80px)",
+                height: "clamp(60px, 18vw, 80px)",
                 position: "relative",
                 border: active === i
                   ? "2px solid #0c0b09"
@@ -60,6 +63,7 @@ export default function ProductGallery({ images, name }: Props) {
                 flexShrink: 0,
                 transition: "border-color 0.2s",
                 outline: "none",
+                borderRadius: "2px",
               }}
               onFocus={(e) => {
                 if (active !== i)
@@ -75,7 +79,7 @@ export default function ProductGallery({ images, name }: Props) {
                 alt=""
                 fill
                 style={{ objectFit: "cover" }}
-                sizes="70px"
+                sizes="80px"
               />
             </button>
           ))}
