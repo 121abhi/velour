@@ -113,16 +113,15 @@ function cartReducer(state: CartState, action: CartAction): CartState {
 // ── Context ────────────────────────────────────────────────
 const CartContext = createContext<CartContextValue | null>(null);
 
-const STORAGE_KEY = "velour_cart_v1";
+const STORAGE_KEY = "velour_cart_v2";
 
 // ── Safe localStorage helpers — never throws ──────────────
 function loadCart(): CartItem[] {
   if (typeof window === "undefined") return [];
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = sessionStorage.getItem(STORAGE_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
-    // Validate structure before trusting storage
     if (!Array.isArray(parsed)) return [];
     return parsed.filter(
       (item) =>
@@ -140,7 +139,7 @@ function loadCart(): CartItem[] {
 function saveCart(items: CartItem[]): void {
   if (typeof window === "undefined") return;
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(items));
   } catch {
     // Storage full or disabled — fail silently
   }
